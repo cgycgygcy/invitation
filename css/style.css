@@ -1,0 +1,1218 @@
+:root {
+    --color-primary: #ff6b9d;
+    --color-secondary: #c44569;
+    --color-accent: #f8b500;
+    --color-purple: #8A2BE2;
+    --color-pink-light: #fff0f5;
+    --color-pink-mid: #ffd6e8;
+    --color-purple-light: #f3e8ff;
+    --font-serif: 'Noto Serif SC', serif;
+    --font-script: 'Dancing Script', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-serif);
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4ec 40%, #f3e8ff 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #4a4a4a;
+}
+
+/* ===== 动画关键帧 ===== */
+@keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) scale(1.3) rotate(360deg); opacity: 0; }
+}
+
+/* CSS 爱心专用动画：保持 rotate(45deg) 爱心朝向，只做上浮+缩放 */
+@keyframes floatUpHeart {
+    0% { transform: translateY(100vh) scale(0) rotate(45deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) scale(1.3) rotate(45deg); opacity: 0; }
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.6); }
+    50% { opacity: 0.9; transform: scale(1.1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.18); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.18); }
+    70% { transform: scale(1); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-8deg); }
+    40% { transform: rotate(8deg); }
+    60% { transform: rotate(-6deg); }
+    80% { transform: rotate(6deg); }
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 107, 157, 0.3); }
+    50% { box-shadow: 0 0 40px rgba(255, 107, 157, 0.6); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes waveBar {
+    0%, 100% { height: 4px; }
+    50% { height: 20px; }
+}
+
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes floatMsg {
+    0% { opacity: 0; transform: scale(0.3) translateY(20px); }
+    15% { opacity: 1; transform: scale(1.1) translateY(0); }
+    25% { transform: scale(1) translateY(0); }
+    80% { opacity: 1; transform: scale(1) translateY(-10px); }
+    100% { opacity: 0; transform: scale(0.8) translateY(-40px); }
+}
+
+/* ===== 页面容器 ===== */
+#app {
+    transition: opacity 0.3s ease;
+}
+
+.page {
+    animation: fadeIn 0.5s ease;
+    min-height: 100vh;
+    padding: 1.5rem 1rem 5rem;
+}
+
+/* ===== 背景粒子 ===== */
+.heart-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatUp linear forwards;
+}
+
+.star-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    animation: twinkle ease-in-out infinite;
+}
+
+/* ===== 通用按钮 ===== */
+.btn-primary {
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    color: white;
+    font-weight: 700;
+    padding: 0.9rem 2.5rem;
+    border-radius: 9999px;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 15px rgba(196, 69, 105, 0.35);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(196, 69, 105, 0.5);
+    animation: glow 1.5s ease infinite;
+}
+
+.btn-primary:active {
+    transform: translateY(0) scale(1);
+}
+
+.btn-secondary {
+    background: white;
+    color: #6b6b6b;
+    font-weight: 600;
+    padding: 0.9rem 2.5rem;
+    border-radius: 9999px;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid #e8e8e8;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-primary);
+    color: var(--color-secondary);
+    box-shadow: 0 8px 20px rgba(255, 107, 157, 0.15);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--color-purple);
+    font-weight: 600;
+    padding: 0.7rem 1.8rem;
+    border-radius: 9999px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid rgba(138, 43, 226, 0.2);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.btn-ghost:hover {
+    background: rgba(138, 43, 226, 0.08);
+    border-color: var(--color-purple);
+}
+
+/* ===== 卡片 ===== */
+.option-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(4px);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+}
+
+.option-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.05), rgba(138, 43, 226, 0.05));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.option-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 35px rgba(255, 107, 157, 0.18);
+    border-color: rgba(255, 107, 157, 0.3);
+    animation: floatCard 2s ease infinite;
+}
+
+.option-card:hover::before {
+    opacity: 1;
+}
+
+.option-card.selected {
+    border-color: var(--color-primary);
+    box-shadow: 0 8px 30px rgba(255, 107, 157, 0.25);
+    background: rgba(255, 240, 245, 0.95);
+}
+
+/* .option-card.selected::after 已迁移到下方 Remix Icon 版本 */
+
+/* ===== 进度条 ===== */
+.progress-wrapper {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 9999px;
+    padding: 0.6rem 1.5rem;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+}
+
+.progress-step {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.progress-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    background: #e0e0e0;
+    color: #999;
+}
+
+.progress-step.active .progress-dot {
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    color: white;
+    transform: scale(1.15);
+    box-shadow: 0 0 15px rgba(255, 107, 157, 0.4);
+}
+
+.progress-step.done .progress-dot {
+    background: var(--color-primary);
+    color: white;
+}
+
+.progress-step.done:hover .progress-dot {
+    transform: scale(1.1);
+}
+
+.progress-line {
+    width: 2.5rem;
+    height: 3px;
+    background: #e0e0e0;
+    border-radius: 2px;
+    transition: background 0.3s ease;
+}
+
+.progress-line.done {
+    background: var(--color-primary);
+}
+
+/* 进度条文字标签 */
+.progress-label {
+    font-size: 0.7rem;
+    color: #999;
+    letter-spacing: 0.1em;
+    margin-top: 0.3rem;
+    transition: color 0.3s ease;
+}
+
+.progress-step.active .progress-label {
+    color: var(--color-secondary);
+    font-weight: 600;
+}
+
+.progress-step.done .progress-label {
+    color: var(--color-primary);
+}
+
+/* ===== 音乐控件 ===== */
+.music-control {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.music-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 107, 157, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    border-color: var(--color-primary);
+    box-shadow: 0 6px 20px rgba(255, 107, 157, 0.2);
+}
+
+.music-btn.playing {
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    border-color: transparent;
+    animation: pulse 2s ease infinite;
+}
+
+.music-wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 24px;
+    padding: 0 8px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 9999px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.music-wave span {
+    display: block;
+    width: 3px;
+    height: 4px;
+    background: var(--color-primary);
+    border-radius: 2px;
+    animation: waveBar 0.8s ease infinite;
+}
+
+.music-wave span:nth-child(1) { animation-delay: 0s; }
+.music-wave span:nth-child(2) { animation-delay: 0.15s; }
+.music-wave span:nth-child(3) { animation-delay: 0.3s; }
+.music-wave span:nth-child(4) { animation-delay: 0.45s; }
+
+.music-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 9999px;
+    padding: 0.3rem 0.9rem 0.3rem 0.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    max-width: 180px;
+}
+
+.music-info .music-wave {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+}
+
+.music-info span#musicTitle {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--color-secondary);
+    font-weight: 600;
+}
+
+/* ===== 转盘 ===== */
+.wheel-container {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 0 auto;
+}
+
+.wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    box-shadow: 0 0 0 8px white, 0 10px 40px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.wheel-pointer {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 25px solid var(--color-secondary);
+    z-index: 10;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* ===== 邀请函卡片 ===== */
+.invitation-card {
+    background: linear-gradient(145deg, #ffffff, #fff5f8);
+    border-radius: 1.5rem;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 20px 60px rgba(196, 69, 105, 0.15);
+    border: 1px solid rgba(255, 107, 157, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.invitation-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 107, 157, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.invitation-decor {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+/* ===== 卡片背景图片虚化效果 ===== */
+.card-with-bg {
+    position: relative;
+    overflow: hidden;
+}
+
+.card-bg-img {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(2px) saturate(1.1);
+    opacity: 0.55;
+    transform: scale(1.05);
+    z-index: 0;
+    transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+.card-content-overlay {
+    position: relative;
+    z-index: 1;
+}
+
+.option-card.card-with-bg:hover .card-bg-img {
+    opacity: 0.7;
+    filter: blur(1px) saturate(1.2);
+}
+
+.option-card.card-with-bg.selected .card-bg-img {
+    opacity: 0.65;
+    filter: blur(1px) saturate(1.15);
+}
+
+/* ===== 全新邀请函设计 ===== */
+.invitation-card-new {
+    background: linear-gradient(160deg, #ffffff 0%, #fff5f8 50%, #fce4ec 100%);
+    border-radius: 1.5rem;
+    padding: 3rem 2.5rem;
+    box-shadow: 0 20px 60px rgba(196, 69, 105, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.invite-inner-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+/* 双层边框 */
+.invite-border-outer {
+    position: absolute;
+    top: 12px; left: 12px; right: 12px; bottom: 12px;
+    border: 1.5px solid rgba(255, 107, 157, 0.3);
+    border-radius: 1rem;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.invite-border-inner {
+    position: absolute;
+    top: 20px; left: 20px; right: 20px; bottom: 20px;
+    border: 1px solid rgba(255, 107, 157, 0.15);
+    border-radius: 0.75rem;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* 四角花卉装饰 - 使用真实图片 */
+/* 邀请函日期/地点输入框 */
+.invite-info-input {
+    border: none;
+    background: transparent;
+    font-family: "Noto Serif SC", serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    color: #ff6b9d;
+    outline: none;
+    width: 100%;
+    max-width: 120px;
+    padding: 2px 0;
+    cursor: text;
+}
+.invite-info-input::placeholder {
+    color: #ccc;
+    font-weight: 400;
+    font-size: 0.85rem;
+}
+.invite-info-input:focus {
+    border-bottom: 1px dashed #ff6b9d;
+}
+
+.invite-corner img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.invite-corner.top-left { top: 0.75rem; left: 0.75rem; }
+.invite-corner.top-right { top: 0.75rem; right: 0.75rem; transform: scaleX(-1); }
+.invite-corner.bottom-left { bottom: 0.75rem; left: 0.75rem; transform: scaleY(-1); }
+.invite-corner.bottom-right { bottom: 0.75rem; right: 0.75rem; transform: scale(-1, -1); }
+
+/* 顶部标识 */
+.invite-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.invite-header-line {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ff6b9d);
+}
+
+.invite-script-title {
+    font-size: 2rem;
+    color: var(--color-primary);
+    letter-spacing: 0.05em;
+}
+
+.invite-subtitle-en {
+    font-size: 0.7rem;
+    color: rgba(255, 107, 157, 0.5);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+/* 分隔花纹 */
+.invite-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+}
+
+.invite-divider-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 107, 157, 0.4), transparent);
+}
+
+.invite-divider-icon {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.invite-divider-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* 主标题 */
+.invite-main-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #4a4a4a;
+    letter-spacing: 0.3em;
+    margin-bottom: 0.5rem;
+    padding-left: 0.3em;
+}
+
+.invite-main-subtitle {
+    font-size: 0.95rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+}
+
+/* 信息卡片 */
+.invite-info-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    background: rgba(255, 240, 245, 0.6);
+    border-radius: 1rem;
+    padding: 1.5rem 1rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 107, 157, 0.1);
+}
+
+.invite-info-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.invite-info-underline {
+    width: 30px;
+    height: 2px;
+    border-radius: 1px;
+    margin-top: 0.15rem;
+    opacity: 0.7;
+}
+
+.invite-info-label {
+    font-size: 0.75rem;
+    color: #aaa;
+    letter-spacing: 0.25em;
+}
+
+.invite-info-value {
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.invite-value-pink { color: var(--color-primary); }
+
+.invite-info-time {
+    font-size: 0.8rem;
+    color: #999;
+    margin-top: 0.1rem;
+}
+
+.invite-info-divider {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(180deg, transparent, rgba(255, 107, 157, 0.3), transparent);
+    margin: 0 1rem;
+}
+
+/* 浪漫寄语 */
+.invite-quote-box {
+    position: relative;
+    background: linear-gradient(135deg, rgba(243, 232, 255, 0.5), rgba(255, 240, 245, 0.5));
+    border-radius: 1rem;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 107, 157, 0.08);
+}
+
+.invite-quote-mark {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    opacity: 0.3;
+    top: 0.5rem;
+    left: 0.75rem;
+}
+
+.invite-quote-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.invite-quote-mark-r {
+    left: auto;
+    right: 0.75rem;
+    top: auto;
+    bottom: 0.5rem;
+    transform: scaleX(-1);
+}
+
+.invite-quote-text {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.8;
+    font-style: italic;
+}
+
+/* 底部 */
+.invite-footer {
+    margin-top: 1.5rem;
+}
+
+.invite-footer-text {
+    font-size: 0.9rem;
+    color: #999;
+    letter-spacing: 0.3em;
+    margin-bottom: 0.5rem;
+    padding-left: 0.3em;
+}
+
+.invite-footer-heart {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto;
+    animation: heartbeat 1.5s ease infinite;
+}
+
+.invite-footer-heart img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* 邀请函内约会活动标签 */
+.invite-ideas-tags {
+    margin-bottom: 1.5rem;
+}
+
+.invite-ideas-label {
+    font-size: 0.7rem;
+    color: #aaa;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.75rem;
+}
+
+/* ===== Toast 提示 ===== */
+#toast {
+    position: fixed;
+    top: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: rgba(255, 107, 157, 0.95);
+    color: white;
+    padding: 0.8rem 2rem;
+    border-radius: 9999px;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 8px 25px rgba(196, 69, 105, 0.3);
+    z-index: 1000;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#toast.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ===== 页脚 ===== */
+.footer-signature {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.85rem;
+    color: #aaa;
+    position: relative;
+    z-index: 10;
+}
+
+.footer-signature a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* ===== 页面大标题图标 ===== */
+.page-icon-lg {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    background: linear-gradient(135deg, rgba(255,107,157,0.1), rgba(138,43,226,0.1));
+    color: var(--color-primary);
+}
+
+.page-icon-lg i {
+    font-size: 40px;
+}
+
+/* ===== 首页大爱心图标 ===== */
+.home-heart-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    border-radius: 50%;
+    box-shadow: 0 8px 30px rgba(255, 107, 157, 0.4);
+}
+
+.home-heart-icon i {
+    font-size: 56px;
+    color: white;
+}
+
+/* ===== 卡片图标 ===== */
+.card-icon-xl {
+    font-size: 48px;
+    line-height: 1;
+}
+
+.card-icon-lg {
+    font-size: 36px;
+    line-height: 1;
+}
+
+/* ===== CSS 绘制爱心粒子（替代 emoji） ===== */
+.css-heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    background: var(--heart-color, #ff6b9d);
+    animation: floatUpHeart linear forwards;
+    /* CSS 爱心形状：两个伪元素 + 旋转 */
+    transform: rotate(45deg);
+}
+
+.css-heart::before,
+.css-heart::after {
+    content: '';
+    position: absolute;
+    width: var(--heart-size, 16px);
+    height: var(--heart-size, 16px);
+    background: var(--heart-color, #ff6b9d);
+    border-radius: 50%;
+}
+
+.css-heart::before {
+    top: calc(var(--heart-size, 16px) * -0.5);
+    left: 0;
+}
+
+.css-heart::after {
+    top: 0;
+    left: calc(var(--heart-size, 16px) * -0.5);
+}
+
+/* ===== 邀请函装饰图标 ===== */
+.invitation-decor i {
+    font-size: 2rem;
+}
+
+/* ===== 进度条图标 ===== */
+.progress-dot i {
+    font-size: 16px;
+}
+
+/* ===== 音乐按钮图标 ===== */
+.music-btn i {
+    font-size: 22px;
+}
+
+/* ===== 选中标记图标 ===== */
+.option-card.selected::after {
+    content: '\ee2c'; /* Remix Icon ri-check-line unicode */
+    font-family: 'remixicon';
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 28px;
+    height: 28px;
+    background: var(--color-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+/* ===== Toast 图标 ===== */
+#toast i {
+    font-size: 1.1rem;
+}
+
+/* ===== 工具类 ===== */
+.text-gradient {
+    background: linear-gradient(135deg, #ff6b9d, #c44569, #8A2BE2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.font-script {
+    font-family: var(--font-script);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1rem;
+}
+
+@media (min-width: 640px) {
+    .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+    .card-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1280px) {
+    .card-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.fade-in { animation: fadeIn 0.5s ease; }
+.slide-up { animation: slideUp 0.5s ease; }
+.scale-in { animation: scaleIn 0.4s ease; }
+.heartbeat { animation: heartbeat 1.5s ease infinite; }
+.bounce-anim { animation: bounce 2s ease infinite; }
+
+/* ===== 响应式优化：移动端 (≤640px) ===== */
+@media (max-width: 640px) {
+    .page {
+        padding: 1rem 0.875rem 6rem;
+    }
+
+    /* 按钮 */
+    .btn-primary, .btn-secondary {
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .btn-ghost {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+
+    /* 首页标题 */
+    h1.text-4xl { font-size: 1.875rem; }
+    h1.text-6xl { font-size: 2.25rem; }
+
+    /* 首页按钮容器纵向排列 */
+    #btnContainer {
+        flex-direction: column;
+        width: 100%;
+        max-width: 280px;
+        gap: 0.75rem;
+    }
+
+    #btnContainer button {
+        width: 100%;
+    }
+
+    /* 卡片 */
+    .option-card {
+        padding: 1rem;
+        border-radius: 1rem;
+    }
+
+    .card-icon-xl { font-size: 36px; }
+    .card-icon-lg { font-size: 28px; }
+
+    /* 进度条 */
+    .progress-wrapper {
+        padding: 0.5rem 0.75rem;
+        gap: 0.25rem;
+    }
+
+    .progress-dot {
+        width: 26px;
+        height: 26px;
+        font-size: 12px;
+    }
+
+    .progress-dot i { font-size: 13px; }
+
+    .progress-line {
+        width: 1.25rem;
+    }
+
+    /* 邀请函 */
+    .invitation-card {
+        padding: 1.5rem 1rem;
+        border-radius: 1.25rem;
+    }
+
+    .invitation-card .font-script {
+        font-size: 1.5rem;
+    }
+
+    .invitation-decor {
+        font-size: 1.25rem;
+    }
+
+    .invitation-decor i { font-size: 1.25rem; }
+
+    /* 新邀请函移动端 */
+    .invitation-card-new {
+        padding: 2rem 1.25rem;
+    }
+
+    .invite-border-outer { top: 8px; left: 8px; right: 8px; bottom: 8px; }
+    .invite-border-inner { top: 14px; left: 14px; right: 14px; bottom: 14px; }
+
+    .invite-corner { width: 42px; height: 42px; }
+    .invite-corner.top-left { top: 0.5rem; left: 0.5rem; }
+    .invite-corner.top-right { top: 0.5rem; right: 0.5rem; }
+    .invite-corner.bottom-left { bottom: 0.5rem; left: 0.5rem; }
+    .invite-corner.bottom-right { bottom: 0.5rem; right: 0.5rem; }
+
+    .invite-script-title { font-size: 1.5rem; }
+    .invite-header-line { width: 30px; }
+
+    .invite-main-title { font-size: 1.35rem; letter-spacing: 0.2em; }
+    .invite-main-subtitle { font-size: 0.85rem; }
+
+    .invite-info-row { padding: 1rem 0.5rem; gap: 0.5rem; }
+    .invite-info-value { font-size: 1.1rem; }
+    .invite-info-divider { margin: 0 0.5rem; height: 48px; }
+
+    .invite-quote-box { padding: 1.25rem 1.25rem; }
+    .invite-quote-text { font-size: 0.85rem; line-height: 1.7; }
+
+    .invite-footer-text { font-size: 0.8rem; }
+
+    /* 页面图标 */
+    .page-icon-lg {
+        width: 64px;
+        height: 64px;
+        font-size: 30px;
+    }
+
+    .page-icon-lg i { font-size: 30px; }
+
+    .home-heart-icon {
+        width: 80px;
+        height: 80px;
+    }
+
+    .home-heart-icon i { font-size: 44px; }
+
+    /* 转盘 */
+    .wheel-container {
+        width: 220px;
+        height: 220px;
+    }
+
+    /* 音乐控件 */
+    .music-control {
+        bottom: 1rem;
+        left: 1rem;
+    }
+
+    .music-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+    }
+
+    .music-info {
+        max-width: 130px;
+        font-size: 0.75rem;
+    }
+
+    /* Toast */
+    #toast {
+        top: 1rem;
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+        max-width: 90%;
+        text-align: center;
+    }
+
+    /* 弹窗 */
+    .invitation-card + div + div .scale-in,
+    #wheelModal .scale-in,
+    #excuseModal .scale-in {
+        padding: 1.5rem 1rem;
+    }
+
+    /* 卡片网格在移动端 2 列布局 */
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    /* 页脚 */
+    .footer-signature {
+        font-size: 0.75rem;
+        padding: 0.75rem;
+    }
+}
+
+/* ===== 平板端 (641px - 1023px) ===== */
+@media (min-width: 641px) and (max-width: 1023px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+}
+
+/* ===== 桌面端 (≥1024px) ===== */
+@media (min-width: 1024px) {
+    .page {
+        padding: 2rem 2rem 5rem;
+    }
+
+    .invitation-card {
+        padding: 3rem 2.5rem;
+    }
+}
+
+/* ===== 超宽屏 (≥1280px) ===== */
+@media (min-width: 1280px) {
+    .card-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ===== 防止横向滚动 ===== */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* 图片和媒体自适应 */
+img, video, canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 表单元素触摸友好 */
+button, a, input {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+/* 安全区域适配 (iPhone 刘海/底部) */
+@supports (padding: max(0px)) {
+    .page {
+        padding-bottom: max(5rem, env(safe-area-inset-bottom));
+    }
+
+    .music-control {
+        bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+}
